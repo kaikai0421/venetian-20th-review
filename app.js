@@ -96,7 +96,7 @@
                 '<button type="button" class="act-btn btn-approve ' + (st.status === 'approved' ? 'on' : '') + '" data-act="approved" data-id="' + pl.id + '"><span>✓</span><span>Approve · 认可</span></button>' +
                 '<button type="button" class="act-btn btn-reject ' + (st.status === 'rejected' ? 'on' : '') + '" data-act="rejected" data-id="' + pl.id + '"><span>✗</span><span>Revise · 调整</span></button>' +
               '</div>' +
-              '<textarea class="remark-input ' + (st.note ? 'has-text' : '') + '" data-note-id="' + pl.id + '" rows="1" placeholder="Remarks / revision notes... 请在此填写您的建议或修改备注">' + escHtml(st.note) + '</textarea>' +
+              '<textarea class="remark-input ' + (st.note ? 'has-text' : '') + '" data-note-id="' + pl.id + '" rows="1" placeholder="Remarks · 请填写您的修改建议或备注">' + escHtml(st.note) + '</textarea>' +
             '</div>' +
           '</article>';
       }
@@ -107,19 +107,34 @@
   root.appendChild(frag);
 
   function autoResize(ta) {
-    ta.style.height = "auto";
-    ta.style.height = Math.min(160, Math.max(40, ta.scrollHeight)) + "px";
+    if (!ta.value) {
+      ta.style.height = "44px";
+      return;
+    }
+    ta.style.height = "44px";
+    ta.style.height = Math.min(180, Math.max(44, ta.scrollHeight + 2)) + "px";
   }
   document.querySelectorAll(".remark-input").forEach(ta => {
-    autoResize(ta);
-    ta.addEventListener("input", () => {
+    if (ta.value) autoResize(ta);
+    let composing = false;
+    ta.addEventListener("compositionstart", () => { composing = true; });
+    ta.addEventListener("compositionend", () => {
+      composing = false;
       autoResize(ta);
+      const id = ta.dataset.noteId;
+      const cur = getItemState(id);
+      state.items[id] = { status: cur.status, note: ta.value };
+      ta.classList.toggle("has-text", ta.value.trim().length > 0);
+      saveState();
+    });
+    ta.addEventListener("input", () => {
       const id = ta.dataset.noteId;
       const cur = getItemState(id);
       const val = ta.value;
       state.items[id] = { status: cur.status, note: val };
       ta.classList.toggle("has-text", val.trim().length > 0);
       saveState();
+      if (!composing) autoResize(ta);
     });
   });
 
@@ -339,18 +354,22 @@
   }
 
   function wrapText(ctx, text, maxW) {
+    const safeMaxW = Math.max(200, Number(maxW) || 900);
     const out = [];
-    for (const para of String(text || "").split(/\r?\n/)) {
+    const paras = String(text || "").replace(/\r\n?/g, "\n").split("\n");
+    for (const para of paras) {
+      if (!para) { out.push(""); continue; }
       let line = "";
-      for (const ch of para) {
-        if (ctx.measureText(line + ch).width > maxW && line.length > 0) {
+      for (const ch of Array.from(para)) {
+        const test = line + ch;
+        if (ctx.measureText(test).width > safeMaxW && line.length > 0) {
           out.push(line);
           line = ch;
         } else {
-          line += ch;
+          line = test;
         }
       }
-      out.push(line);
+      if (line) out.push(line);
     }
     return out;
   }
