@@ -279,41 +279,6 @@
   });
   updateCounts();
 
-  // === COPY FULL SUMMARY TEXT ===
-  async function copySummaryText() {
-    const lines = [];
-    lines.push("【The Venetian Macao 20th · 视觉资产审阅意见汇总】");
-    if (state.reviewer) lines.push("审阅人：" + state.reviewer);
-    lines.push("时间：" + new Date().toLocaleString("zh-CN"));
-    lines.push("");
-    let cnt = 0;
-    for (const pl of allPlates) {
-      const st = getItemState(pl.id);
-      const hasNote = (st.note || "").trim().length > 0;
-      if (!st.status && !hasNote) continue;
-      cnt++;
-      const mark = st.status === "approved" ? "✅ 认可" : (st.status === "rejected" ? "❌ 需调整" : "📝 备注");
-      lines.push("#" + String(pl.num).padStart(2,'0') + " [" + (pl.groupCn || pl.groupEn) + "] " + (pl.capCn || pl.capEn) + " — " + mark);
-      if (hasNote) lines.push("   备注：" + st.note.trim());
-    }
-    if (cnt === 0) {
-      showToast("尚未标记或填写备注 / No selections yet");
-      return;
-    }
-    const txt = lines.join("\n");
-    try {
-      await navigator.clipboard.writeText(txt);
-      showToast("已复制完整文字意见，可直接粘贴发回微信 ✓");
-    } catch (err) {
-      const ta = document.createElement("textarea");
-      ta.value = txt; document.body.appendChild(ta); ta.select();
-      document.execCommand("copy"); document.body.removeChild(ta);
-      showToast("已复制完整文字意见 ✓");
-    }
-  }
-  document.getElementById("btnCopyText").addEventListener("click", copySummaryText);
-  document.getElementById("btnFooterCopy").addEventListener("click", copySummaryText);
-
   // === ZERO-CDN NATIVE BINARY PDF 1.4 WRITER (Always Exports Complete All-Plates Deck!) ===
   function buildPdfFromJpegPages(jpegList, pwPt, phPt) {
     const enc = new TextEncoder();
