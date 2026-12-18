@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+<meta name="format-detection" content="telephone=no" />
+<title>The Venetian Macao 20th Anniversary · Visual Asset Review</title>
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --dark-bg: #111317;
+    --ink: #181A1E;
+    --muted: #6E747E;
+    --line: #E6E1D6;
+    --teal: #1E8C8D;
+    --teal-soft: #E9F5F5;
+    --gold: #B68F48;
+    --gold-light: #D8B979;
+    --approve: #16794F;
+    --reject: #B9382C;
+    --serif: "Didot", "Bodoni 72", "Georgia", "Songti SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sticky Top Header + Understated Hairline Progress Bar */
+  .site-header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-row {
+    max-width: 720px; margin: 0 auto;
+    height: 50px; padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .hdr-left { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+  .hdr-title {
+    font-family: var(--serif); font-size: 13px; font-weight: 700;
+    letter-spacing: 0.9px; color: var(--teal); text-transform: uppercase;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .hdr-pos {
+    font-family: var(--serif); font-size: 11px; color: #969CA6;
+    font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  }
+  .hdr-logo { height: 18px; width: auto; display: block; flex-shrink: 0; }
+
+  .nav-strip {
+    max-width: 720px; margin: 0 auto;
+    display: flex; gap: 6px; overflow-x: auto; padding: 4px 16px 10px 16px;
+    scrollbar-width: none;
+  }
+  .nav-strip::-webkit-scrollbar { display: none; }
+  .nav-chip {
+    flex: 0 0 auto; text-decoration: none;
+    font-size: 12px; font-weight: 500; color: var(--muted);
+    background: #F3F1EC; padding: 6px 12px; border-radius: 999px;
+    transition: all 0.18s ease;
+  }
+  .nav-chip.active { background: var(--teal); color: #FFFFFF; font-weight: 600; }
+
+  /* Subtle 2px reading progress hairline tucked beneath the header */
+  .progress-track {
+    width: 100%; height: 2px; background: rgba(30, 140, 141, 0.10);
+    overflow: hidden;
+  }
+  .progress-fill {
+    width: 0%; height: 100%;
+    background: linear-gradient(90deg, #1E8C8D 0%, #B68F48 100%);
+    transition: width 0.12s linear;
+  }
+
+  /* Cover Hero */
+  .hero {
+    max-width: 720px; margin: 0 auto;
+    background: linear-gradient(158deg, #1E8C8D 0%, #3FA6A9 42%, #72C3CA 78%, #A1D8DF 100%);
+    color: #FFFFFF; padding: 44px 22px 34px 22px;
+  }
+  .hero-kicker { font-size: 11px; letter-spacing: 2.2px; font-weight: 600; opacity: 0.9; }
+  .hero-h1 {
+    font-family: var(--serif); font-size: 36px; line-height: 1.04;
+    font-weight: 700; margin: 12px 0 6px 0;
+  }
+  .hero-sub { font-family: var(--serif); font-size: 19px; font-style: italic; opacity: 0.94; }
+  .hero-rule { width: 46px; height: 2px; background: rgba(255,255,255,0.75); margin: 18px 0 14px 0; }
+  .hero-cn { font-family: "Songti SC", var(--sans); font-size: 14.5px; letter-spacing: 0.6px; opacity: 0.95; }
+  .hero-hint {
+    margin-top: 20px; background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 12px;
+    padding: 13px 15px; font-size: 12.5px; line-height: 1.65;
+  }
+
+  /* Reviewer Bar */
+  .reviewer-bar { max-width: 720px; margin: 14px auto 4px auto; padding: 0 16px; }
+  .reviewer-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 11px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  }
+  .reviewer-card label { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .reviewer-input {
+    flex: 1; min-width: 150px; border: 1px solid #DDD8CC; border-radius: 8px;
+    padding: 8px 10px; font-size: 14px; color: var(--ink); background: #FAF9F6; outline: none;
+  }
+  .reviewer-input:focus { border-color: var(--teal); background: #FFFFFF; }
+
+  /* Filter Bar */
+  .filter-bar {
+    max-width: 720px; margin: 10px auto 6px auto; padding: 0 16px;
+    display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .flt-btn {
+    flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface);
+    color: var(--muted); font-size: 12px; font-weight: 500;
+    padding: 6px 11px; border-radius: 8px; cursor: pointer;
+  }
+  .flt-btn.active { border-color: var(--teal); color: var(--teal); background: var(--teal-soft); font-weight: 600; }
+
+  /* Main Column */
+  .main-col { max-width: 720px; margin: 0 auto; }
+
+  .chapter-div {
+    margin: 24px 0 6px 0; position: relative; overflow: hidden;
+    background: var(--dark-bg); color: #FFFFFF;
+    padding: 42px 24px; text-align: center;
+    background-size: cover; background-position: center;
+  }
+  .chapter-div::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(12,14,18,0.65) 0%, rgba(12,14,18,0.84) 100%);
+  }
+  .chapter-div > * { position: relative; z-index: 2; }
+  .cd-num { font-family: var(--serif); font-size: 13px; letter-spacing: 3px; color: var(--gold-light); }
+  .cd-en { font-family: var(--serif); font-size: 29px; font-weight: 700; letter-spacing: 1.5px; margin: 6px 0 4px 0; }
+  .cd-cn { font-family: "Songti SC", var(--sans); font-size: 15px; letter-spacing: 2px; opacity: 0.9; }
+  .cd-rule { width: 34px; height: 1.5px; background: var(--gold-light); margin: 14px auto; }
+  .cd-desc-en { font-size: 13px; line-height: 1.6; opacity: 0.9; margin: 0; }
+  .cd-desc-cn { font-size: 12px; line-height: 1.6; opacity: 0.68; margin: 4px 0 0 0; }
+
+  .group-sec { padding: 22px 16px 10px 16px; }
+  .group-sec.dark { background: var(--dark-bg); color: #F2F1ED; }
+  .grp-eyebrow {
+    font-family: var(--serif); font-size: 11px; letter-spacing: 1.5px;
+    font-weight: 700; color: var(--teal); text-transform: uppercase;
+  }
+  .group-sec.dark .grp-eyebrow { color: var(--gold-light); }
+  .grp-en { font-family: var(--serif); font-size: 21px; font-weight: 700; margin: 4px 0 2px 0; line-height: 1.2; }
+  .grp-cn { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+  .group-sec.dark .grp-cn { color: #9DA3AE; }
+
+  .plate-card { margin-bottom: 26px; }
+  .plate-card.hidden-by-filter { display: none; }
+  .plate-media-wrap {
+    position: relative; width: 100%; border-radius: 10px; overflow: hidden;
+    background: #EAE7E0; cursor: zoom-in;
+    border: 2.5px solid transparent; transition: border-color 0.2s ease;
+  }
+  .group-sec.dark .plate-media-wrap { background: #090B0E; }
+  .plate-card[data-status="approved"] .plate-media-wrap { border-color: var(--approve); }
+  .plate-card[data-status="rejected"] .plate-media-wrap { border-color: var(--reject); }
+
+  .plate-img { width: 100%; display: block; object-fit: cover; aspect-ratio: 16 / 9; }
+  .plate-img.contain { object-fit: contain; background: #7A787B; }
+  .group-sec.dark .plate-img.contain { background: #141518; }
+
+  .status-pill {
+    position: absolute; top: 10px; right: 10px;
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; display: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+  }
+  .plate-card[data-status="approved"] .status-pill { display: inline-flex; background: var(--approve); color: #FFFFFF; }
+  .plate-card[data-status="rejected"] .status-pill { display: inline-flex; background: var(--reject); color: #FFFFFF; }
+  .zoom-hint {
+    position: absolute; bottom: 8px; right: 8px;
+    background: rgba(18, 20, 24, 0.64); color: rgba(255,255,255,0.92);
+    font-size: 11px; padding: 3px 8px; border-radius: 6px; pointer-events: none;
+  }
+
+  .plate-meta { padding: 10px 2px 0 2px; }
+  .pm-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .pm-en { font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .pm-idx { font-family: var(--serif); font-size: 12px; color: var(--muted); flex-shrink: 0; }
+  .pm-cn { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .group-sec.dark .pm-cn { color: #9EA4AF; }
+  .pm-note { font-size: 12px; color: #545A64; margin-top: 5px; line-height: 1.5; }
+  .group-sec.dark .pm-note { color: #B6BCC6; }
+
+  /* Professional Review Buttons (✓ Approve · 认可 / ✗ Revise · 调整) */
+  .review-controls { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .act-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    height: 39px; border-radius: 9px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.16s ease;
+    border: 1px solid #DFDAD0; background: #FFFFFF; color: #4A5058;
+  }
+  .group-sec.dark .act-btn { background: #1B1F27; border-color: #2E3440; color: #C4C9D2; }
+  .act-btn.btn-approve.on { background: var(--approve); border-color: var(--approve); color: #FFFFFF; }
+  .act-btn.btn-reject.on { background: var(--reject); border-color: var(--reject); color: #FFFFFF; }
+
+  .remark-input {
+    width: 100%; min-height: 40px; max-height: 160px; resize: vertical;
+    border: 1px solid #DFDAD0; border-radius: 9px;
+    padding: 9px 12px; font-family: var(--sans); font-size: 13.5px; line-height: 1.45;
+    color: var(--ink); background: #FFFFFF; outline: none;
+  }
+  .remark-input:focus { border-color: var(--teal); }
+  .remark-input.has-text { border-color: var(--gold); background: #FFFDF8; }
+  .group-sec.dark .remark-input { background: #181B22; border-color: #2D333E; color: #F2F1ED; }
+  .group-sec.dark .remark-input:focus { border-color: var(--gold-light); }
+  .group-sec.dark .remark-input.has-text { border-color: var(--gold-light); background: #1F222A; }
+
+  /* Closing Thank-You & Prominent Export Section */
+  .closing-sec {
+    max-width: 720px; margin: 28px auto 0 auto;
+    background: linear-gradient(158deg, #1E8C8D 0%, #3FA6A9 45%, #72C3CA 85%, #9BD5DC 100%);
+    color: #FFFFFF; padding: 52px 24px 56px 24px; text-align: center;
+  }
+  .cl-kicker { font-size: 11px; letter-spacing: 2.2px; opacity: 0.88; font-weight: 600; }
+  .cl-thanks { font-family: var(--serif); font-size: 36px; font-weight: 700; letter-spacing: 3px; margin: 10px 0 4px 0; }
+  .cl-rule { width: 42px; height: 1.5px; background: rgba(255,255,255,0.78); margin: 16px auto; }
+  .cl-cn { font-family: "Songti SC", var(--sans); font-size: 16px; letter-spacing: 1.5px; margin-bottom: 10px; }
+  .cl-desc { font-size: 13px; line-height: 1.7; opacity: 0.92; max-width: 480px; margin: 0 auto 26px auto; }
+  .cl-cta-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; max-width: 340px; height: 50px; border-radius: 12px; border: none;
+    background: #FFFFFF; color: #167273;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(10, 48, 50, 0.24);
+  }
+  .cl-cta-btn:active { transform: scale(0.985); }
+  .cl-sec-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 12px; width: 100%; max-width: 340px; height: 42px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.5); background: rgba(255,255,255,0.12);
+    color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .cl-foot {
+    margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.28);
+    font-size: 11.5px; opacity: 0.85;
+  }
+
+  /* Bottom Floating Export Bar */
+  .bottom-dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)) 14px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+  }
+  .dock-inner {
+    max-width: 720px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .dock-stats { display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 700; }
+  .st-ok { color: var(--approve); }
+  .st-no { color: var(--reject); }
+  .st-cm { color: var(--gold); }
+  .dock-actions { display: flex; gap: 7px; }
+  .btn-copy {
+    height: 40px; padding: 0 11px; border-radius: 10px;
+    border: 1px solid #D9D4C8; background: #FAF9F6; color: var(--ink);
+    font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .btn-export {
+    height: 40px; padding: 0 15px; border-radius: 10px; border: none;
+    background: var(--teal); color: #FFFFFF;
+    font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(30, 140, 141, 0.28);
+  }
+  .btn-export:disabled { opacity: 0.6; cursor: wait; }
+
+  /* Full Original-Size Lightbox (1:1 Native Resolution + Fit/100% Toggle + Scrollable Pan) */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 100; background: rgba(8, 10, 14, 0.96);
+    display: none; flex-direction: column;
+  }
+  .lightbox.open { display: flex; }
+  .lb-topbar {
+    height: 52px; padding: 0 14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(16, 18, 24, 0.9); border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .lb-info { color: #D8DCE3; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lb-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .lb-btn {
+    height: 32px; padding: 0 11px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.26); background: rgba(255,255,255,0.1);
+    color: #FFFFFF; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .lb-btn.active { background: var(--teal); border-color: var(--teal); }
+  .lb-viewport {
+    flex: 1; overflow: auto; -webkit-overflow-scrolling: touch;
+    display: flex; align-items: center; justify-content: center;
+    padding: 12px; position: relative;
+  }
+  .lb-viewport.mode-orig {
+    display: block; padding: 0;
+  }
+  .lb-img {
+    max-width: 100%; max-height: 100%; object-fit: contain; display: block;
+    transition: opacity 0.18s ease;
+  }
+  .lb-viewport.mode-orig .lb-img {
+    max-width: none; max-height: none; width: auto; height: auto;
+  }
+  .lb-bottom {
+    padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)) 16px;
+    background: rgba(16, 18, 24, 0.9); border-top: 1px solid rgba(255,255,255,0.1);
+    color: #E8E6E0; text-align: center; font-size: 12.5px; line-height: 1.45; flex-shrink: 0;
+  }
+
+  /* Export Progress Overlay (Single-Step Direct Export) */
+  .exp-overlay {
+    position: fixed; inset: 0; z-index: 120; background: rgba(12, 14, 18, 0.68);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .exp-overlay.open { display: flex; }
+  .exp-box {
+    width: 100%; max-width: 390px; background: #FFFFFF; border-radius: 16px;
+    padding: 24px 20px; text-align: center;
+  }
+  .exp-t { font-family: var(--serif); font-size: 19px; font-weight: 700; margin: 0 0 8px 0; }
+  .exp-p { font-size: 13px; color: var(--teal); font-weight: 600; margin: 8px 0 12px 0; }
+  .exp-bar { width: 100%; height: 6px; border-radius: 999px; background: #EBE8E0; overflow: hidden; }
+  .exp-bar-in { width: 0%; height: 100%; background: var(--teal); transition: width 0.15s ease; }
+  .exp-wx {
+    display: none; margin-top: 14px; padding: 11px 12px; border-radius: 10px; text-align: left;
+    background: #FFF9EB; border: 1px solid #EBD7A7; font-size: 12px; color: #7C5C1D; line-height: 1.55;
+  }
+  .exp-done-btn {
+    display: none; margin-top: 14px; width: 100%; height: 40px; border-radius: 10px;
+    border: none; background: var(--teal); color: #FFFFFF; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+
+  .toast {
+    position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
+    z-index: 150; background: #181A1E; color: #FFFFFF;
+    padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+    opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+    white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,0.22);
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-row">
+    <div class="hdr-left">
+      <span class="hdr-title">The Venetian Macao · 20th</span>
+      <span class="hdr-pos" id="readPos">01 / 81</span>
+    </div>
+    <img src="assets/bluefocus_logo.png" class="hdr-logo" alt="BlueFocusAI" />
+  </div>
+  <nav class="nav-strip" id="chapterNav">
+    <a href="#part-01" class="nav-chip active" data-part="01">01 Characters 人物</a>
+    <a href="#part-02" class="nav-chip" data-part="02">02 Scenes 场景与套房</a>
+    <a href="#part-03" class="nav-chip" data-part="03">03 Props 道具</a>
+    <a href="#part-04" class="nav-chip" data-part="04">04 Color 色卡</a>
+  </nav>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</header>
+
+<section class="hero">
+  <div class="hero-kicker">20TH ANNIVERSARY BRAND FILM</div>
+  <h1 class="hero-h1">THE VENETIAN<br/>MACAO</h1>
+  <div class="hero-sub">Visual Asset Review Portal</div>
+  <div class="hero-rule"></div>
+  <div class="hero-cn">澳门威尼斯人二十周年短片 · 视觉资产在线确认手册</div>
+  <div class="hero-hint">
+    <strong>Review Guide · 审阅指引</strong><br/>
+    1. Tap any plate to inspect in original full resolution · 点击画面即可查看原图尺寸与细节<br/>
+    2. Select <strong>✓ Approve · 认可</strong> or <strong>✗ Revise · 调整</strong> and add remarks below each plate · 每张图下方可点选认可或调整并填写备注（实时自动保存）<br/>
+    3. Tap <strong>Export PDF · 导出 PDF</strong> when complete and send the exported file back to our team · 完成后一键导出完整 PDF 反馈报告发回即可
+  </div>
+</section>
+
+<div class="reviewer-bar">
+  <div class="reviewer-card">
+    <label for="reviewerName">Reviewer · 审阅人</label>
+    <input id="reviewerName" class="reviewer-input" type="text" placeholder="Enter your name · 请输入您的姓名或称呼（选填）" />
+  </div>
+</div>
+
+<div class="filter-bar" id="filterBar">
+  <button class="flt-btn active" data-filter="all">All · 全部 (<span id="cntAll">0</span>)</button>
+  <button class="flt-btn" data-filter="approved">✓ Approved · 认可 (<span id="cntOkF">0</span>)</button>
+  <button class="flt-btn" data-filter="rejected">✗ Revise · 调整 (<span id="cntNoF">0</span>)</button>
+  <button class="flt-btn" data-filter="commented">Notes · 有备注 (<span id="cntCmF">0</span>)</button>
+  <button class="flt-btn" data-filter="pending">Pending · 待看 (<span id="cntPdF">0</span>)</button>
+</div>
+
+<main class="main-col" id="appRoot"></main>
+
+<section class="closing-sec">
+  <div class="cl-kicker">END OF VISUAL ASSET LOOKBOOK</div>
+  <div class="cl-thanks">THANK YOU</div>
+  <div class="cl-rule"></div>
+  <div class="cl-cn">感谢您的细致审阅</div>
+  <p class="cl-desc">Please export the complete PDF feedback report containing all your selections and remarks, then send the exported file back to our team in WeChat.<br/>请点击下方按钮一键导出包含全部认可/调整标记与备注的完整 PDF 反馈报告，并在微信发回给我们，我们将第一时间推进定稿与深化。</p>
+  <button type="button" class="cl-cta-btn" id="btnFooterExport">Export Complete Review PDF · 一键导出完整 PDF 反馈</button>
+  <br/>
+  <button type="button" class="cl-sec-btn" id="btnFooterCopy">Copy Summary Text · 复制全部文字意见汇总</button>
+  <div class="cl-foot">BlueFocus Creative Central Team · 蓝色光标创意中央团队 · Dec. 2026</div>
+</section>
+
+<div class="bottom-dock">
+  <div class="dock-inner">
+    <div class="dock-stats">
+      <span class="st-ok">✓ <span id="statOk">0</span></span>
+      <span class="st-no">✗ <span id="statNo">0</span></span>
+      <span class="st-cm">✎ <span id="statCm">0</span></span>
+    </div>
+    <div class="dock-actions">
+      <button class="btn-copy" id="btnCopyText">复制文字</button>
+      <button class="btn-export" id="btnDirectExport">导出 PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- Original-Resolution Lightbox -->
+<div class="lightbox" id="lightbox">
+  <div class="lb-topbar">
+    <div class="lb-info" id="lbInfo">Original Size</div>
+    <div class="lb-tools">
+      <button type="button" class="lb-btn active" id="lbToggleOrig">1:1 原图尺寸</button>
+      <button type="button" class="lb-btn" id="lbClose">关闭 ×</button>
+    </div>
+  </div>
+  <div class="lb-viewport mode-orig" id="lbViewport">
+    <img class="lb-img" id="lbImg" src="" alt="" />
+  </div>
+  <div class="lb-bottom" id="lbCap"></div>
+</div>
+
+<!-- Direct Export Progress Overlay -->
+<div class="exp-overlay" id="expOverlay">
+  <div class="exp-box">
+    <h3 class="exp-t">Exporting Full Review PDF</h3>
+    <div class="exp-p" id="expMsg">Preparing all 81 plates... 正在生成完整反馈 PDF...</div>
+    <div class="exp-bar"><div class="exp-bar-in" id="expBarIn"></div></div>
+    <div class="exp-wx" id="expWxTip">
+      <strong>微信内置浏览器下载提示 / WeChat Browser Note：</strong><br/>
+      若微信拦截直接保存 PDF 文件，请点击右上角 <strong>「···」→「在默认浏览器打开」</strong>（Safari / 手机浏览器）再点击「导出 PDF」，您的全部认可标记与备注均已自动保存；也可先点击「复制文字」直接粘贴发回微信。
+    </div>
+    <button type="button" class="exp-done-btn" id="expDoneBtn">Done · 完成</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
