@@ -80,6 +80,7 @@
           '<article class="plate-card" data-id="' + pl.id + '" data-num="' + pl.num + '" data-part="' + pl.part + '" data-status="' + st.status + '">' +
             '<div class="plate-media-wrap" data-zoom-id="' + pl.id + '">' +
               '<img class="plate-img ' + (pl.contain ? 'contain' : '') + '" src="' + pl.img + '" loading="lazy" alt="' + escHtml(pl.capEn) + '" />' +
+              (pl.aiFace ? '<span class="ai-face-tag">AI-Generated Face · AI 生成面部</span>' : '') +
               '<span class="status-pill">' + pillTxt + '</span>' +
               '<span class="zoom-hint">原图放大</span>' +
             '</div>' +
@@ -461,7 +462,7 @@
         let ly = 626;
         if (markedPlates.length === 0) {
           ctx.fillStyle = "#7D838E"; ctx.font = "400 19px PingFang SC, sans-serif";
-          ctx.fillText("本次审阅未单独标注勾叉或文字备注，以下附全册 81 张完整图鉴。", 50, ly);
+          ctx.fillText("本次审阅未单独标注勾叉或文字备注，以下附全册 88 张完整图鉴。", 50, ly);
         } else {
           const maxList = Math.min(markedPlates.length, 20);
           for (let i = 0; i < maxList; i++) {
@@ -496,7 +497,7 @@
       for (let p = 0; p < totalDetailPages; p++) {
         const pct = Math.round(5 + ((p + 1) / totalDetailPages) * 88);
         barEl.style.width = pct + "%";
-        msgEl.textContent = "Rendering " + (p + 1) + " / " + totalDetailPages + " ... 正在渲染全部 81 张资产（" + pct + "%）";
+        msgEl.textContent = "Rendering " + (p + 1) + " / " + totalDetailPages + " ... 正在渲染全部 88 张资产（" + pct + "%）";
 
         const chunk = allPlates.slice(p * perPage, (p + 1) * perPage);
         const cv = document.createElement("canvas");

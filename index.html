@@ -186,6 +186,13 @@
   }
   .plate-card[data-status="approved"] .status-pill { display: inline-flex; background: var(--approve); color: #FFFFFF; }
   .plate-card[data-status="rejected"] .status-pill { display: inline-flex; background: var(--reject); color: #FFFFFF; }
+  .ai-face-tag {
+    position: absolute; top: 10px; left: 10px;
+    background: rgba(24, 26, 30, 0.78); color: #F2D79A;
+    border: 1px solid rgba(216, 185, 121, 0.55);
+    font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+    pointer-events: none; letter-spacing: 0.2px;
+  }
   .zoom-hint {
     position: absolute; bottom: 8px; right: 8px;
     background: rgba(18, 20, 24, 0.64); color: rgba(255,255,255,0.92);
@@ -358,7 +365,7 @@
   <div class="header-row">
     <div class="hdr-left">
       <span class="hdr-title">The Venetian Macao · 20th</span>
-      <span class="hdr-pos" id="readPos">01 / 81</span>
+      <span class="hdr-pos" id="readPos">01 / 88</span>
     </div>
     <img src="assets/bluefocus_logo.png" class="hdr-logo" alt="BlueFocusAI" />
   </div>
@@ -444,7 +451,7 @@
 <div class="exp-overlay" id="expOverlay">
   <div class="exp-box">
     <h3 class="exp-t">Exporting Full Review PDF</h3>
-    <div class="exp-p" id="expMsg">Preparing all 81 plates... 正在生成完整反馈 PDF...</div>
+    <div class="exp-p" id="expMsg">Preparing all 88 plates... 正在生成完整反馈 PDF...</div>
     <div class="exp-bar"><div class="exp-bar-in" id="expBarIn"></div></div>
     <div class="exp-wx" id="expWxTip">
       <strong>微信内置浏览器下载提示 / WeChat Browser Note：</strong><br/>
@@ -456,7 +463,7 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="data.js?v=20261218v3"></script>
-<script src="app.js?v=20261218v3"></script>
+<script src="data.js?v=20261221v4"></script>
+<script src="app.js?v=20261221v4"></script>
 </body>
 </html>
