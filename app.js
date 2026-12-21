@@ -77,9 +77,9 @@
         const st = getItemState(pl.id);
         const pillTxt = st.status === "approved" ? "✓ Approved · 认可" : (st.status === "rejected" ? "✗ Revise · 调整" : "");
         htmlStr +=
-          '<article class="plate-card" data-id="' + pl.id + '" data-num="' + pl.num + '" data-part="' + pl.part + '" data-status="' + st.status + '">' +
+          '<article class="plate-card" data-id="' + pl.id + '" data-num="' + pl.num + '" data-part="' + pl.part + '" data-ref="' + (pl.referenceOnly ? '1' : '0') + '" data-status="' + st.status + '">' +
             '<div class="plate-media-wrap" data-zoom-id="' + pl.id + '">' +
-              '<img class="plate-img ' + (pl.contain ? 'contain' : '') + '" src="' + pl.img + '" loading="lazy" alt="' + escHtml(pl.capEn) + '" />' +
+              '<img class="plate-img ' + (pl.contain ? 'contain' : '') + '"' + (pl.bg ? ' style="background:' + pl.bg + ';"' : '') + ' src="' + pl.img + '" loading="lazy" alt="' + escHtml(pl.capEn) + '" />' +
               '<span class="status-pill">' + pillTxt + '</span>' +
               '<span class="zoom-hint">原图放大</span>' +
             '</div>' +
@@ -92,13 +92,14 @@
               '<div class="pm-cn">' + escHtml(pl.capCn) + '</div>' +
               (pl.noteEn ? '<div class="pm-note">' + escHtml(pl.noteEn) + '<br/>' + escHtml(pl.noteCn) + '</div>' : '') +
             '</div>' +
+            (pl.referenceOnly ? '' : (
             '<div class="review-controls">' +
               '<div class="btn-row">' +
                 '<button type="button" class="act-btn btn-approve ' + (st.status === 'approved' ? 'on' : '') + '" data-act="approved" data-id="' + pl.id + '"><span>✓</span><span>Approve · 认可</span></button>' +
                 '<button type="button" class="act-btn btn-reject ' + (st.status === 'rejected' ? 'on' : '') + '" data-act="rejected" data-id="' + pl.id + '"><span>✗</span><span>Revise · 调整</span></button>' +
               '</div>' +
               '<textarea class="remark-input ' + (st.note ? 'has-text' : '') + '" data-note-id="' + pl.id + '" rows="1" placeholder="Remarks · 请填写您的修改建议或备注">' + escHtml(st.note) + '</textarea>' +
-            '</div>' +
+            '</div>')) +
           '</article>';
       }
       sec.innerHTML = htmlStr;
@@ -256,6 +257,7 @@
   function updateCounts() {
     let ok = 0, no = 0, cm = 0, pd = 0;
     for (const pl of allPlates) {
+      if (pl.referenceOnly) continue;
       const st = getItemState(pl.id);
       if (st.status === "approved") ok++;
       else if (st.status === "rejected") no++;
@@ -276,12 +278,13 @@
     currentFilter = flt;
     document.querySelectorAll(".flt-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === flt));
     document.querySelectorAll(".plate-card").forEach(card => {
+      const isRef = card.dataset.ref === "1";
       const st = getItemState(card.dataset.id);
       let show = true;
-      if (flt === "approved") show = st.status === "approved";
-      else if (flt === "rejected") show = st.status === "rejected";
-      else if (flt === "commented") show = (st.note || "").trim().length > 0;
-      else if (flt === "pending") show = !st.status && !(st.note || "").trim();
+      if (flt === "approved") show = !isRef && st.status === "approved";
+      else if (flt === "rejected") show = !isRef && st.status === "rejected";
+      else if (flt === "commented") show = !isRef && (st.note || "").trim().length > 0;
+      else if (flt === "pending") show = !isRef && !st.status && !(st.note || "").trim();
       card.classList.toggle("hidden-by-filter", !show);
     });
     document.querySelectorAll(".group-sec").forEach(sec => {
@@ -532,14 +535,14 @@
           ctx.fillStyle = "#6B717B"; ctx.font = "400 18px PingFang SC, sans-serif";
           ctx.fillText(pl.capCn, 74, topY + 94);
 
-          const badgeTxt = st.status === "approved" ? "✓ APPROVED · 认可" : (st.status === "rejected" ? "✗ REVISE · 调整" : "PENDING · 未标");
-          const badgeBg  = st.status === "approved" ? "#16794F" : (st.status === "rejected" ? "#B9382C" : "#9A9EA6");
+          const badgeTxt = pl.referenceOnly ? "IDENTITY · 五官基准" : (st.status === "approved" ? "✓ APPROVED · 认可" : (st.status === "rejected" ? "✗ REVISE · 调整" : "PENDING · 未标"));
+          const badgeBg  = pl.referenceOnly ? "#1E8C8D" : (st.status === "approved" ? "#16794F" : (st.status === "rejected" ? "#B9382C" : "#9A9EA6"));
           ctx.fillStyle = badgeBg; ctx.fillRect(CW - 50 - 216, topY + 20, 194, 42);
           ctx.fillStyle = "#FFFFFF"; ctx.font = "700 18px PingFang SC, Helvetica Neue, sans-serif";
           ctx.fillText(badgeTxt, CW - 50 - 202, topY + 47);
 
           const imgX = 74, imgY = topY + 112, imgW = CW - 148, imgH = 408;
-          ctx.fillStyle = pl.contain ? "#7A787B" : "#EAE7E0";
+          ctx.fillStyle = pl.bg || (pl.contain ? "#7A787B" : "#EAE7E0");
           ctx.fillRect(imgX, imgY, imgW, imgH);
           const im = await loadImage(pl.img);
           if (im) {
@@ -550,16 +553,21 @@
             ctx.restore();
           }
 
-          const boxY = imgY + imgH + 16, boxH = 132;
-          const hasNote = (st.note || "").trim().length > 0;
-          ctx.fillStyle = hasNote ? "#FFFDF5" : "#F7F6F2"; ctx.fillRect(74, boxY, imgW, boxH);
-          ctx.fillStyle = hasNote ? "#B68F48" : "#D6D1C6"; ctx.fillRect(74, boxY, 5, boxH);
-          ctx.fillStyle = hasNote ? "#8C6825" : "#8A909A"; ctx.font = "700 16px PingFang SC, Helvetica Neue, sans-serif";
-          ctx.fillText("CLIENT REMARKS · 审阅备注：", 94, boxY + 28);
+          if (!pl.referenceOnly) {
+            const boxY = imgY + imgH + 16, boxH = 132;
+            const hasNote = (st.note || "").trim().length > 0;
+            ctx.fillStyle = hasNote ? "#FFFDF5" : "#F7F6F2"; ctx.fillRect(74, boxY, imgW, boxH);
+            ctx.fillStyle = hasNote ? "#B68F48" : "#D6D1C6"; ctx.fillRect(74, boxY, 5, boxH);
+            ctx.fillStyle = hasNote ? "#8C6825" : "#8A909A"; ctx.font = "700 16px PingFang SC, Helvetica Neue, sans-serif";
+            ctx.fillText("CLIENT REMARKS · 审阅备注：", 94, boxY + 28);
 
-          ctx.fillStyle = hasNote ? "#181A1E" : "#9AA0AA"; ctx.font = "400 20px PingFang SC, Helvetica Neue, sans-serif";
-          const wrapped = wrapText(ctx, hasNote ? st.note.trim() : "（无文字备注 / No remarks）", imgW - 36).slice(0, 3);
-          wrapped.forEach((ln, li) => ctx.fillText(ln, 94, boxY + 60 + li * 28));
+            ctx.fillStyle = hasNote ? "#181A1E" : "#9AA0AA"; ctx.font = "400 20px PingFang SC, Helvetica Neue, sans-serif";
+            const wrapped = wrapText(ctx, hasNote ? st.note.trim() : "（无文字备注 / No remarks）", imgW - 36).slice(0, 3);
+            wrapped.forEach((ln, li) => ctx.fillText(ln, 94, boxY + 60 + li * 28));
+          } else {
+            ctx.fillStyle = "#7D838E"; ctx.font = "400 18px PingFang SC, Helvetica Neue, sans-serif";
+            ctx.fillText("Cast facial & body proportion reference plate · 人物五官与体型基准参考图", 74, imgY + imgH + 54);
+          }
         }
 
         ctx.fillStyle = "#8C929C"; ctx.font = "400 15px Helvetica Neue, sans-serif";
