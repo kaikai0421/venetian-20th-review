@@ -186,12 +186,16 @@
   }
   .plate-card[data-status="approved"] .status-pill { display: inline-flex; background: var(--approve); color: #FFFFFF; }
   .plate-card[data-status="rejected"] .status-pill { display: inline-flex; background: var(--reject); color: #FFFFFF; }
-  .ai-face-tag {
-    position: absolute; top: 10px; left: 10px;
-    background: rgba(24, 26, 30, 0.78); color: #F2D79A;
-    border: 1px solid rgba(216, 185, 121, 0.55);
-    font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
-    pointer-events: none; letter-spacing: 0.2px;
+  .ai-face-badge {
+    display: inline-block; margin-bottom: 5px;
+    background: #F6EFE0; color: #8A6623;
+    border: 1px solid #E3D3AE;
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px;
+    letter-spacing: 0.2px;
+  }
+  .group-sec.dark .ai-face-badge {
+    background: rgba(216, 185, 121, 0.16); color: #E8CC8F;
+    border-color: rgba(216, 185, 121, 0.38);
   }
   .zoom-hint {
     position: absolute; bottom: 8px; right: 8px;
@@ -463,7 +467,7 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="data.js?v=20261221v4"></script>
-<script src="app.js?v=20261221v4"></script>
+<script src="data.js?v=20261221v5"></script>
+<script src="app.js?v=20261221v5"></script>
 </body>
 </html>

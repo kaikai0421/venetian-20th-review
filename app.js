@@ -80,11 +80,11 @@
           '<article class="plate-card" data-id="' + pl.id + '" data-num="' + pl.num + '" data-part="' + pl.part + '" data-status="' + st.status + '">' +
             '<div class="plate-media-wrap" data-zoom-id="' + pl.id + '">' +
               '<img class="plate-img ' + (pl.contain ? 'contain' : '') + '" src="' + pl.img + '" loading="lazy" alt="' + escHtml(pl.capEn) + '" />' +
-              (pl.aiFace ? '<span class="ai-face-tag">AI-Generated Face · AI 生成面部</span>' : '') +
               '<span class="status-pill">' + pillTxt + '</span>' +
               '<span class="zoom-hint">原图放大</span>' +
             '</div>' +
             '<div class="plate-meta">' +
+              (pl.aiFace ? '<div class="ai-face-badge">AI-Generated Face · AI 生成面部</div>' : '') +
               '<div class="pm-top">' +
                 '<div class="pm-en">' + escHtml(pl.capEn) + '</div>' +
                 '<div class="pm-idx">#' + String(pl.num).padStart(2, '0') + '</div>' +
